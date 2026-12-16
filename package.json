@@ -18,6 +18,10 @@
     "test": "node --test \"packages/*/src/**/*.test.ts\" \"apps/*/src/**/*.test.ts\"",
     "e2e": "npm run e2e -w @tensorpass/demo",
     "lint": "eslint .",
+    "check:dead": "knip --no-progress",
+    "check:dupes": "jscpd",
+    "check:arch": "depcruise packages apps --config .dependency-cruiser.mjs --ignore-known",
+    "check:quality": "npm run check:dead && npm run check:dupes && npm run check:arch",
     "dev": "npm run dev -w @tensorpass/demo",
     "release:check": "node scripts/check-release.mjs",
     "release:smoke": "node scripts/check-package-install.mjs"
@@ -29,8 +33,12 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.65.1",
     "@types/node": "^24.19.2",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "jscpd": "^5.4.3",
+    "knip": "^6.56.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.1"
   },

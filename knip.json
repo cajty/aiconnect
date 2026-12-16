@@ -1,0 +1,35 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "ignore": ["coverage/**", "improving-o-n-problems/**"],
+  "workspaces": {
+    ".": {
+      "entry": [
+        "scripts/*.mjs",
+        "integrations/claude-code/skills/**/scripts/*.mjs",
+        "integrations/wordpress/e2e/*.e2e.ts",
+        "integrations/wordpress/playwright.config.ts",
+        "integrations/wordpress/aiconnect/blocks/chat/edit.js"
+      ],
+      "ignore": ["integrations/claude-code/skills/**/templates/**"],
+      "ignoreDependencies": ["@modelcontextprotocol/sdk"]
+    },
+    "examples/web-components": {},
+    "packages/elements": {
+      "entry": [
+        "src/index.ts",
+        "src/loader/index.ts",
+        "src/callback.ts",
+        "src/pdfEntry.ts",
+        "src/pdfModule.ts",
+        "src/pcmWorkletUrl.ts"
+      ]
+    },
+    "packages/design": {
+      "ignoreDependencies": ["@fontsource/reddit-sans"]
+    },
+    "apps/demo": {
+      "ignoreDependencies": ["@tensorpass/aiconnect-elements"]
+    }
+  }
+}

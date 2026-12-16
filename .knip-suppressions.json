@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "suppressions": {
+    "packages/core/src/guards/questionGuard.ts": {
+      "types": {
+        "InjectionPattern": {}
+      }
+    }
+  }
+}

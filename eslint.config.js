@@ -4,6 +4,7 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
+import sonarjs from 'eslint-plugin-sonarjs';
 
 const STYLE_RULES = {
   eqeqeq: ['error', 'always'],
@@ -19,6 +20,13 @@ const STYLE_RULES = {
   'max-depth': ['warn', 4],
 };
 
+// The two complexity measures a function is held to: cyclomatic (every branch in the control flow)
+// and cognitive (how hard the control flow is to follow). Both warn at 15.
+const COMPLEXITY_RULES = {
+  complexity: ['warn', 15],
+  'sonarjs/cognitive-complexity': ['warn', 15],
+};
+
 export default tseslint.config(
   {
     ignores: [
@@ -31,8 +39,8 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
-    plugins: { 'react-hooks': reactHooks },
-    rules: { ...reactHooks.configs.recommended.rules, ...STYLE_RULES },
+    plugins: { 'react-hooks': reactHooks, sonarjs },
+    rules: { ...reactHooks.configs.recommended.rules, ...STYLE_RULES, ...COMPLEXITY_RULES },
   },
   {
     // Build scripts and the skills' scripts run in Node, which has the Fetch API's globals.
@@ -52,4 +60,4 @@ export default tseslint.config(
   },
 );
 
-export { STYLE_RULES };
+export { COMPLEXITY_RULES, STYLE_RULES };

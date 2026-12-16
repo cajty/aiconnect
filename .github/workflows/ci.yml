@@ -1,5 +1,6 @@
 # Every push and merge request: the audit of the installed dependencies, which stops the job at an advisory
-# rated high or critical, lint, types, the build and the unit tests. The build comes before the unit tests,
+# rated high or critical, lint, dead code, duplicated code, the architecture layers, types, the build and the
+# unit tests. The build comes before the unit tests,
 # since the loader's size test bundles the stylesheet that the build of @tensorpass/aiconnect-react writes.
 # A second job builds, tests and runs the release checks on Windows, where npm runs the package scripts in
 # cmd.exe, so a script that calls a Unix command such as rm or cp fails there, and where npm is npm.cmd, which
@@ -35,6 +36,9 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run lint
+      - run: npm run check:dead
+      - run: npm run check:dupes
+      - run: npm run check:arch
       - run: npm run typecheck
       - run: npm run build
       - run: npm test

@@ -28,11 +28,16 @@ The commands below are the ones the continuous integration job runs, in the same
 | --- | --- |
 | `npm audit --audit-level=high` | Stops at a dependency advisory rated high or critical. |
 | `npm run lint` | ESLint on the whole repository. |
+| `npm run check:dead` | knip: unused files, exports, types and dependencies. Known entries are listed in `.knip-suppressions.json`. |
+| `npm run check:dupes` | jscpd: duplicated code of 4 lines or more; stops above 1% of the scanned lines. |
+| `npm run check:arch` | dependency-cruiser: the package layering and runtime import cycles. The existing cycle is listed in `.dependency-cruiser-known-violations.json`; a new one fails. |
 | `npm run typecheck` | TypeScript on the packages and the demo. |
 | `npm run build` | Builds every workspace. |
 | `npm test` | The unit tests, with Node's own test runner. |
 
 Run `npm run build` before `npm test`. One test of `@tensorpass/aiconnect-elements` measures the loader's size and bundles the stylesheet that the build of `@tensorpass/aiconnect-react` writes.
+
+`npm run check:quality` runs the three `check:` commands in the order above, for a quick local pass before a pull request.
 
 `npm run dev` starts the demo, a bookshop playground on http://localhost:4605. It shows each interface module with `?module=panel`, `popup`, `inline`, `page` or `search`. A conversation in the demo needs AI Wallet installed in the browser, since the wallet holds the account that answers.
 
@@ -55,7 +60,8 @@ ESLint enforces the style. `npm run lint` must pass with no error.
 1. Two spaces of indentation, single quotes, semicolons, and a trailing comma on every multiline list.
 2. Lines of 120 columns at most.
 3. Strict equality, and braces around every block.
-4. A warning marks a function longer than 60 lines, a file longer than 600 lines, more than 4 parameters and more than 4 levels of nesting. Split the code by responsibility when one appears.
+4. A warning marks a function longer than 60 lines, a file longer than 600 lines, more than 4 parameters, more than 4 levels of nesting, a cyclomatic complexity above 15 and a cognitive complexity above 15. Split the code by responsibility when one appears.
+5. `packages/design` and `packages/core` are the base and import no other package of the repository. `packages/react` imports core and design, `packages/elements` imports core, react and design, and `apps/demo` may import any of them. A published package never imports an app, and the packages have no runtime import cycle.
 
 Conventions the existing code keeps, which a pull request should keep too:
 
